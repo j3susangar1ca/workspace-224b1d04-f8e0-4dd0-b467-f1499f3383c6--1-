@@ -72,12 +72,12 @@ function getNowLocal(): string {
 // ── Skeletons ───────────────────────────────────────────────
 function FormSkeleton() {
   return (
-    <Card>
+    <Card className="rounded-xl">
       <CardHeader>
         <Skeleton className="h-5 w-40" />
         <Skeleton className="h-4 w-56 mt-1" />
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="p-6 space-y-4">
         {Array.from({ length: 7 }).map((_, i) => (
           <div key={i} className="space-y-2">
             <Skeleton className="h-4 w-28" />
@@ -92,11 +92,11 @@ function FormSkeleton() {
 
 function TableSkeleton() {
   return (
-    <Card>
+    <Card className="rounded-xl">
       <CardHeader>
         <Skeleton className="h-5 w-48" />
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-6">
         <Skeleton className="h-48 w-full" />
       </CardContent>
     </Card>
@@ -295,8 +295,8 @@ export default function CapturaView() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Form fields */}
           <div className="lg:col-span-2">
-            <Card>
-              <CardHeader>
+            <Card className="rounded-xl">
+              <CardHeader className="p-6 pb-0">
                 <CardTitle className="text-base flex items-center gap-2">
                   <Scissors className="h-5 w-5" />
                   Registrar Nueva Cirugía
@@ -305,7 +305,7 @@ export default function CapturaView() {
                   Capture los datos del evento quirúrgico y los insumos consumidos
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="p-6">
                 {loadingInsumos ? (
                   <FormSkeleton />
                 ) : (
@@ -396,7 +396,7 @@ export default function CapturaView() {
                           variant="outline"
                           size="sm"
                           onClick={addConsumoRow}
-                          className="gap-1"
+                          className="gap-1 border-teal-300 text-teal-700 hover:bg-teal-50 dark:border-teal-700 dark:text-teal-400"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           Agregar Insumo
@@ -423,7 +423,7 @@ export default function CapturaView() {
                           return (
                             <div
                               key={row.tempId}
-                              className={`rounded-lg border p-3 ${borderColor} transition-colors`}
+                              className={`rounded-lg border p-3 ${borderColor} transition-colors ${overStock ? "bg-red-50/50 dark:bg-red-950/20" : ""}`}
                             >
                               <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 items-end">
                                 {/* Insumo selector */}
@@ -523,18 +523,18 @@ export default function CapturaView() {
 
                       {/* Running total */}
                       {consumos.length > 0 && hasValidConsumos() && (
-                        <div className="rounded-lg bg-muted/50 px-4 py-3 flex items-center justify-between">
+                        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 px-4 py-3 flex items-center justify-between">
                           <span className="text-sm font-medium text-muted-foreground">
                             Total Estimado
                           </span>
-                          <span className="text-lg font-bold">{formatCurrency(grandTotal)}</span>
+                          <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400">{formatCurrency(grandTotal)}</span>
                         </div>
                       )}
 
                       {/* Submit */}
                       <Button
                         type="button"
-                        className="w-full"
+                        className="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700"
                         disabled={submitting}
                         onClick={handleSubmit}
                       >
@@ -559,11 +559,11 @@ export default function CapturaView() {
 
           {/* Quick reference panel */}
           <div className="space-y-4">
-            <Card>
-              <CardHeader className="pb-3">
+            <Card className="rounded-xl">
+              <CardHeader className="p-6 pb-3">
                 <CardTitle className="text-sm">Resumen del Formulario</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm">
+              <CardContent className="p-6 pt-0 space-y-3 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Folio:</span>
                   <span className="font-medium font-mono">{form.folioQuirofano || "—"}</span>
@@ -593,14 +593,14 @@ export default function CapturaView() {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader className="pb-3">
+            <Card className="rounded-xl">
+              <CardHeader className="p-6 pb-3">
                 <CardTitle className="text-sm">Inventario Disponible</CardTitle>
                 <CardDescription className="text-xs">
                   {insumos.filter((i) => i.disponible > 0).length} insumos con stock
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="p-6 pt-0">
                 <div className="max-h-64 overflow-y-auto space-y-2">
                   {insumos
                     .filter((i) => i.disponible > 0)
@@ -632,14 +632,14 @@ export default function CapturaView() {
       {/* TAB: Historial de Cirugías                        */}
       {/* ═══════════════════════════════════════════════════ */}
       <TabsContent value="historial">
-        <Card>
-          <CardHeader>
+        <Card className="rounded-xl">
+          <CardHeader className="p-6 pb-0">
             <CardTitle className="text-base">Historial de Cirugías</CardTitle>
             <CardDescription>
               {cirugias.length} cirugías registradas en el sistema
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-6">
             {loadingCirugias ? (
               <TableSkeleton />
             ) : cirugias.length === 0 ? (
@@ -700,7 +700,7 @@ export default function CapturaView() {
                           </TableRow>
                           {/* Expanded detail row */}
                           {isExpanded && cir.transacciones && cir.transacciones.length > 0 && (
-                            <TableRow key={`${cir.id}-detail`} className="bg-muted/30">
+                            <TableRow key={`${cir.id}-detail`} className="bg-muted/30 border-l-4 border-l-teal-400">
                               <TableCell colSpan={8} className="p-3">
                                 <div className="ml-4">
                                   <p className="text-xs font-semibold text-muted-foreground mb-2">

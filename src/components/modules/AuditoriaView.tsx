@@ -70,39 +70,44 @@ function SummaryCards({
       value: resumen.totalPendientes,
       icon: AlertCircle,
       color: "text-amber-600",
+      borderColor: "border-l-amber-500",
     },
     {
       label: "Monto total pendiente",
       value: formatCurrency(resumen.montoTotalPendiente),
       icon: FileCheck,
       color: "text-rose-600",
+      borderColor: "border-l-rose-500",
     },
     {
       label: "Folios afectados",
       value: resumen.totalFolios,
       icon: ClipboardCheck,
       color: "text-teal-600",
+      borderColor: "border-l-teal-500",
     },
   ];
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       {cards.map((c) => (
-        <Card key={c.label}>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div
-                className={`rounded-lg bg-muted p-2 ${c.color}`}
-              >
-                <c.icon className="h-5 w-5" />
+        <div key={c.label} className={`border-l-4 ${c.borderColor} rounded-xl`}>
+          <Card className="rounded-xl rounded-tl-none rounded-bl-none">
+            <CardContent className="pt-6">
+              <div className="flex items-center gap-3">
+                <div
+                  className={`rounded-lg bg-muted p-2 ${c.color}`}
+                >
+                  <c.icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">{c.label}</p>
+                  <p className="text-xl font-bold">{c.value}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm text-muted-foreground">{c.label}</p>
-                <p className="text-xl font-bold">{c.value}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       ))}
     </div>
   );
@@ -123,7 +128,7 @@ function GrupoCard({
   const totalItems = grupo.transacciones.length;
 
   return (
-    <Card className={checked ? "ring-2 ring-emerald-500/60" : ""}>
+    <Card className={`rounded-xl ${checked ? "ring-2 ring-emerald-500" : ""}`}>
       <CardHeader
         className="cursor-pointer select-none"
         onClick={() => setExpanded(!expanded)}
@@ -249,7 +254,7 @@ function ConciliadosTable({
 
   return (
     <>
-      <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/40 rounded-lg px-4 py-2.5">
+      <div className="flex items-center gap-2 text-sm text-muted-foreground bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg px-4 py-2.5">
         <Lock className="h-4 w-4 shrink-0" />
         <span>
           Los registros conciliados son inmutables y no pueden ser modificados.
@@ -421,7 +426,7 @@ export default function AuditoriaView() {
             <Button
               onClick={handleConciliar}
               disabled={conciliando}
-              className="gap-2"
+              className="gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700"
             >
               <CheckCircle2 className="h-4 w-4" />
               {conciliando

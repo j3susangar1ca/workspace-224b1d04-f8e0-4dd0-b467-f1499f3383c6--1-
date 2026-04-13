@@ -46,12 +46,12 @@ import {
 
 // ── Color constants ──────────────────────────────────────────
 const ESPECIALIDAD_COLORS = [
-  "#10b981",
+  "#0d9488",
   "#f59e0b",
   "#ef4444",
-  "#6366f1",
+  "#8b5cf6",
   "#ec4899",
-  "#14b8a6",
+  "#06b6d4",
 ];
 
 function getAlertColor(semaforo: string): string {
@@ -78,13 +78,10 @@ function CurrencyTooltip({
 }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border bg-background p-2 text-xs shadow-md">
+    <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
       <p className="font-medium text-foreground">{label}</p>
-      <p className="text-muted-foreground">
-        Monto:{" "}
-        <span className="font-semibold text-foreground">
-          {formatCurrency(payload[0].value)}
-        </span>
+      <p className="text-foreground font-semibold">
+        {formatCurrency(payload[0].value)}
       </p>
     </div>
   );
@@ -97,7 +94,7 @@ function DashboardSkeleton() {
       {/* KPI skeleton */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <Card key={i}>
+          <Card key={i} className="rounded-xl">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <Skeleton className="h-4 w-24" />
               <Skeleton className="h-4 w-4 rounded" />
@@ -110,7 +107,7 @@ function DashboardSkeleton() {
         ))}
       </div>
       {/* Alert skeleton */}
-      <Card>
+      <Card className="rounded-xl">
         <CardHeader>
           <Skeleton className="h-5 w-48" />
         </CardHeader>
@@ -120,7 +117,7 @@ function DashboardSkeleton() {
       </Card>
       {/* Charts skeleton */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Card>
+        <Card className="rounded-xl">
           <CardHeader>
             <Skeleton className="h-5 w-48" />
           </CardHeader>
@@ -128,7 +125,7 @@ function DashboardSkeleton() {
             <Skeleton className="h-64 w-full" />
           </CardContent>
         </Card>
-        <Card>
+        <Card className="rounded-xl">
           <CardHeader>
             <Skeleton className="h-5 w-48" />
           </CardHeader>
@@ -139,7 +136,7 @@ function DashboardSkeleton() {
       </div>
       {/* Tables skeleton */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Card>
+        <Card className="rounded-xl">
           <CardHeader>
             <Skeleton className="h-5 w-40" />
           </CardHeader>
@@ -147,7 +144,7 @@ function DashboardSkeleton() {
             <Skeleton className="h-48 w-full" />
           </CardContent>
         </Card>
-        <Card>
+        <Card className="rounded-xl">
           <CardHeader>
             <Skeleton className="h-5 w-44" />
           </CardHeader>
@@ -221,56 +218,64 @@ export default function DashboardView() {
       {/* ── KPI Cards ──────────────────────────────────── */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {/* Presupuesto Total */}
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardDescription>Presupuesto Total</CardDescription>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <p className="text-xl md:text-2xl font-bold">{formatCurrency(kpis.presupuestoTotal)}</p>
-            <p className="text-xs text-muted-foreground">Monto presupuestado</p>
-          </CardContent>
-        </Card>
+        <div className="border-l-4 border-l-emerald-500 rounded-xl">
+          <Card className="rounded-xl rounded-tl-none rounded-bl-none">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardDescription>Presupuesto Total</CardDescription>
+              <DollarSign className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <p className="text-2xl md:text-3xl font-bold">{formatCurrency(kpis.presupuestoTotal)}</p>
+              <p className="text-xs text-muted-foreground">Monto presupuestado</p>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Consumido Total */}
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardDescription>Consumido Total</CardDescription>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <p className="text-xl md:text-2xl font-bold">{formatCurrency(kpis.consumidoTotal)}</p>
-            <p className="text-xs text-muted-foreground">{kpis.totalInsumos} insumos registrados</p>
-          </CardContent>
-        </Card>
+        <div className="border-l-4 border-l-amber-500 rounded-xl">
+          <Card className="rounded-xl rounded-tl-none rounded-bl-none">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardDescription>Consumido Total</CardDescription>
+              <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <p className="text-2xl md:text-3xl font-bold">{formatCurrency(kpis.consumidoTotal)}</p>
+              <p className="text-xs text-muted-foreground">{kpis.totalInsumos} insumos registrados</p>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Disponible */}
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardDescription>Disponible</CardDescription>
-            <Wallet className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <p className="text-xl md:text-2xl font-bold">{formatCurrency(kpis.disponibleTotal)}</p>
-            <p className="text-xs text-muted-foreground">{kpis.transaccionesPendientes} transacciones pendientes</p>
-          </CardContent>
-        </Card>
+        <div className="border-l-4 border-l-teal-500 rounded-xl">
+          <Card className="rounded-xl rounded-tl-none rounded-bl-none">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardDescription>Disponible</CardDescription>
+              <Wallet className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <p className="text-2xl md:text-3xl font-bold">{formatCurrency(kpis.disponibleTotal)}</p>
+              <p className="text-xs text-muted-foreground">{kpis.transaccionesPendientes} transacciones pendientes</p>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* % Ejecución */}
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardDescription>% Ejecución</CardDescription>
-            <BarChart3 className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <p className="text-xl md:text-2xl font-bold">{kpis.porcentajeEjecucion.toFixed(1)}%</p>
-            <Progress value={kpis.porcentajeEjecucion} className="mt-2 h-2" />
-          </CardContent>
-        </Card>
+        <div className="border-l-4 border-l-violet-500 rounded-xl">
+          <Card className="rounded-xl rounded-tl-none rounded-bl-none">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardDescription>% Ejecución</CardDescription>
+              <BarChart3 className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <p className="text-2xl md:text-3xl font-bold">{kpis.porcentajeEjecucion.toFixed(1)}%</p>
+              <Progress value={kpis.porcentajeEjecucion} className="mt-2 h-2.5" />
+            </CardContent>
+          </Card>
+        </div>
       </div>
 
       {/* ── Alertas de Inventario ───────────────────────── */}
-      <Card>
+      <Card className="rounded-xl">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -305,7 +310,7 @@ export default function DashboardView() {
                 return (
                   <div
                     key={alert.id}
-                    className="rounded-lg border p-3 space-y-2"
+                    className="rounded-lg border p-3 space-y-2 transition-colors hover:bg-muted/50"
                   >
                     <div className="flex items-start gap-2">
                       <span
@@ -324,7 +329,7 @@ export default function DashboardView() {
                       </div>
                     </div>
                     <div className="ml-5 space-y-1">
-                      <div className="relative h-2 w-full overflow-hidden rounded-full bg-muted">
+                      <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-muted">
                         <div
                           className="h-full rounded-full transition-all"
                           style={{
@@ -349,37 +354,39 @@ export default function DashboardView() {
       {/* ── Charts Section ──────────────────────────────── */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Top Insumos por Consumo */}
-        <Card>
+        <Card className="rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-base">Top Insumos por Consumo</CardTitle>
             <CardDescription>Mayores montos consumidos</CardDescription>
           </CardHeader>
           <CardContent>
             {insumosChartData.length > 0 ? (
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart
-                  data={insumosChartData}
-                  layout="vertical"
-                  margin={{ top: 0, right: 20, left: 10, bottom: 0 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" tickFormatter={(v: number) => formatCurrency(v)} fontSize={11} />
-                  <YAxis
-                    type="category"
-                    dataKey="shortDesc"
-                    width={140}
-                    fontSize={11}
-                    tick={{ fill: "hsl(var(--muted-foreground))" }}
-                  />
-                  <Tooltip content={<CurrencyTooltip />} />
-                  <Bar
-                    dataKey="monto"
-                    fill="hsl(var(--primary))"
-                    radius={[0, 4, 4, 0]}
-                    barSize={20}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
+              <div className="min-h-[280px]">
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart
+                    data={insumosChartData}
+                    layout="vertical"
+                    margin={{ top: 0, right: 20, left: 10, bottom: 0 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                    <XAxis type="number" tickFormatter={(v: number) => formatCurrency(v)} fontSize={11} />
+                    <YAxis
+                      type="category"
+                      dataKey="shortDesc"
+                      width={140}
+                      fontSize={11}
+                      tick={{ fill: "hsl(var(--muted-foreground))" }}
+                    />
+                    <Tooltip content={<CurrencyTooltip />} />
+                    <Bar
+                      dataKey="monto"
+                      fill="#0d9488"
+                      radius={[0, 4, 4, 0]}
+                      barSize={20}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             ) : (
               <div className="flex items-center justify-center h-48 text-sm text-muted-foreground">
                 Sin datos de consumo
@@ -389,56 +396,58 @@ export default function DashboardView() {
         </Card>
 
         {/* Distribución por Especialidad */}
-        <Card>
+        <Card className="rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-base">Distribución por Especialidad</CardTitle>
             <CardDescription>Cirugías realizadas por especialidad</CardDescription>
           </CardHeader>
           <CardContent>
             {especialidadData.length > 0 ? (
-              <ResponsiveContainer width="100%" height={300}>
-                <PieChart>
-                  <Pie
-                    data={especialidadData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={50}
-                    outerRadius={90}
-                    paddingAngle={3}
-                    dataKey="value"
-                    nameKey="name"
-                    label={({ name, percent }) =>
-                      `${name} ${(percent * 100).toFixed(0)}%`
-                    }
-                    labelLine={{ strokeWidth: 1 }}
-                    fontSize={11}
-                  >
-                    {especialidadData.map((_, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={ESPECIALIDAD_COLORS[index % ESPECIALIDAD_COLORS.length]}
-                      />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    formatter={(value: number, name: string) => [`${value} cirugías`, name]}
-                    contentStyle={{
-                      borderRadius: "8px",
-                      border: "1px solid hsl(var(--border))",
-                      fontSize: "12px",
-                    }}
-                  />
-                  <Legend
-                    verticalAlign="bottom"
-                    height={36}
-                    iconType="circle"
-                    iconSize={8}
-                    formatter={(value: string) => (
-                      <span className="text-xs">{value}</span>
-                    )}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
+              <div className="min-h-[280px]">
+                <ResponsiveContainer width="100%" height={300}>
+                  <PieChart>
+                    <Pie
+                      data={especialidadData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={50}
+                      outerRadius={90}
+                      paddingAngle={3}
+                      dataKey="value"
+                      nameKey="name"
+                      label={({ name, percent }) =>
+                        `${name} ${(percent * 100).toFixed(0)}%`
+                      }
+                      labelLine={{ strokeWidth: 1 }}
+                      fontSize={11}
+                    >
+                      {especialidadData.map((_, index) => (
+                        <Cell
+                          key={`cell-${index}`}
+                          fill={ESPECIALIDAD_COLORS[index % ESPECIALIDAD_COLORS.length]}
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      formatter={(value: number, name: string) => [`${value} cirugías`, name]}
+                      contentStyle={{
+                        borderRadius: "8px",
+                        border: "1px solid hsl(var(--border))",
+                        fontSize: "12px",
+                      }}
+                    />
+                    <Legend
+                      verticalAlign="bottom"
+                      height={36}
+                      iconType="circle"
+                      iconSize={8}
+                      formatter={(value: string) => (
+                        <span className="text-xs">{value}</span>
+                      )}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
             ) : (
               <div className="flex items-center justify-center h-48 text-sm text-muted-foreground">
                 Sin datos de especialidades
@@ -451,7 +460,7 @@ export default function DashboardView() {
       {/* ── Recent Activity ─────────────────────────────── */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Últimas Cirugías */}
-        <Card>
+        <Card className="rounded-xl">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">Últimas Cirugías</CardTitle>
             <CardDescription>{kpis.totalCirugias} cirugías registradas</CardDescription>
@@ -505,7 +514,7 @@ export default function DashboardView() {
         </Card>
 
         {/* Últimos Movimientos */}
-        <Card>
+        <Card className="rounded-xl">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">Últimos Movimientos</CardTitle>
             <CardDescription>Movimientos administrativos recientes</CardDescription>

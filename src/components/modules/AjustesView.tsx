@@ -131,8 +131,8 @@ function AmpliacionTab({
   }
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="rounded-xl">
+      <CardHeader className="p-6 pb-0">
         <CardTitle className="flex items-center gap-2">
           <Scale className="h-5 w-5 text-emerald-600" />
           Ampliación Art. 80
@@ -142,7 +142,7 @@ function AmpliacionTab({
           original, conforme al Artículo 80.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-6">
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Insumo selector */}
           <div className="space-y-2">
@@ -163,7 +163,7 @@ function AmpliacionTab({
 
           {/* Info panel */}
           {selected && (
-            <div className="rounded-lg border bg-muted/40 p-4 space-y-2">
+            <div className="rounded-lg border bg-teal-50/50 dark:bg-teal-950/20 border-teal-200 dark:border-teal-800 p-4 space-y-2">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
                 <div>
                   <span className="text-muted-foreground">Volumen máximo:</span>{" "}
@@ -261,7 +261,7 @@ function AmpliacionTab({
           <Button
             type="submit"
             disabled={submitting || !selectedId || !montoNum}
-            className="w-full sm:w-auto"
+            className="w-full sm:w-auto bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700"
           >
             {submitting ? "Registrando…" : "Registrar Ampliación"}
           </Button>
@@ -344,8 +344,8 @@ function ReasignacionTab({
   }
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="rounded-xl">
+      <CardHeader className="p-6 pb-0">
         <CardTitle className="flex items-center gap-2">
           <ArrowRight className="h-5 w-5 text-amber-600" />
           Reasignación (Vasos Comunicantes)
@@ -355,7 +355,7 @@ function ReasignacionTab({
           necesite.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-6">
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Origin / Destination selectors */}
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-end gap-4">
@@ -403,7 +403,7 @@ function ReasignacionTab({
 
           {/* Origin info */}
           {origen && (
-            <div className="rounded-lg border bg-muted/40 p-4 text-sm space-y-1">
+            <div className="rounded-lg border bg-teal-50/50 dark:bg-teal-950/20 border-teal-200 dark:border-teal-800 p-4 text-sm space-y-1">
               <div className="flex items-center gap-2">
                 <Info className="h-4 w-4 text-muted-foreground" />
                 <span>
@@ -484,7 +484,7 @@ function ReasignacionTab({
               origenId === destinoId ||
               !montoNum
             }
-            className="w-full sm:w-auto"
+            className="w-full sm:w-auto bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600"
           >
             {submitting ? "Registrando…" : "Registrar Reasignación"}
           </Button>
@@ -533,7 +533,7 @@ function HistorialTable({
     <div className="rounded-md border overflow-auto max-h-96">
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-muted/50">
             <TableHead className="whitespace-nowrap">Fecha</TableHead>
             <TableHead className="whitespace-nowrap">Tipo</TableHead>
             <TableHead className="whitespace-nowrap">Insumo Origen</TableHead>
@@ -663,12 +663,12 @@ export default function AjustesView() {
 
         <TabsContent value="ampliacion">
           {loadingInsumos || loadingMovs ? (
-            <Card>
-              <CardHeader>
+            <Card className="rounded-xl">
+              <CardHeader className="p-6 pb-0">
                 <Skeleton className="h-6 w-48" />
                 <Skeleton className="h-4 w-72" />
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="p-6 space-y-4">
                 <Skeleton className="h-10 w-full" />
                 <Skeleton className="h-20 w-full" />
                 <Skeleton className="h-10 w-full" />
@@ -685,12 +685,12 @@ export default function AjustesView() {
 
         <TabsContent value="reasignacion">
           {loadingInsumos ? (
-            <Card>
-              <CardHeader>
+            <Card className="rounded-xl">
+              <CardHeader className="p-6 pb-0">
                 <Skeleton className="h-6 w-48" />
                 <Skeleton className="h-4 w-72" />
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="p-6 space-y-4">
                 <Skeleton className="h-10 w-full" />
                 <Skeleton className="h-20 w-full" />
                 <Skeleton className="h-10 w-full" />

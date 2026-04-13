@@ -7,15 +7,18 @@ import {
   Scale,
   ClipboardCheck,
   Hospital,
+  Package,
 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DashboardView from "@/components/modules/DashboardView";
 import CapturaView from "@/components/modules/CapturaView";
 import AjustesView from "@/components/modules/AjustesView";
 import AuditoriaView from "@/components/modules/AuditoriaView";
+import InventarioView from "@/components/modules/InventarioView";
 
 const MODULES = [
   { value: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { value: "inventario", label: "Inventario", icon: Package },
   { value: "captura", label: "Captura Quirófano", icon: Scissors },
   { value: "ajustes", label: "Ajustes Legales", icon: Scale },
   { value: "auditoria", label: "Cierre y Auditoría", icon: ClipboardCheck },
@@ -27,12 +30,12 @@ export default function HomePage() {
   const [activeModule, setActiveModule] = useState<ModuleKey>("dashboard");
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 to-gray-50 dark:from-gray-950 dark:to-gray-900">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
         <div className="flex items-center justify-between px-4 md:px-6 h-16">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-primary-foreground">
+            <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-teal-600 to-emerald-600 text-primary-foreground">
               <Hospital className="h-5 w-5" />
             </div>
             <div>
@@ -45,7 +48,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hidden md:flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 px-2.5 py-0.5 font-medium">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 px-3 py-1 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Sistema Activo
             </span>
@@ -78,17 +81,21 @@ export default function HomePage() {
       {/* Main Content */}
       <main className="flex-1 p-4 md:p-6 max-w-[1600px] w-full mx-auto">
         {activeModule === "dashboard" && <DashboardView />}
+        {activeModule === "inventario" && <InventarioView />}
         {activeModule === "captura" && <CapturaView />}
         {activeModule === "ajustes" && <AjustesView />}
         {activeModule === "auditoria" && <AuditoriaView />}
       </main>
 
       {/* Footer */}
-      <footer className="border-t py-4 px-4 md:px-6 text-center text-xs text-muted-foreground mt-auto">
-        <p>
-          Sistema de Control Presupuestal de Insumos Médicos &mdash; Hospital
-          Público &mdash; Presupuesto Finito Relacional
-        </p>
+      <footer className="border-t py-4 px-4 md:px-6 mt-auto">
+        <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+          <p>
+            Sistema de Control Presupuestal de Insumos Médicos &mdash; Hospital
+            Público General
+          </p>
+          <p>&copy; {new Date().getFullYear()} &mdash; Presupuesto Finito Relacional</p>
+        </div>
       </footer>
     </div>
   );

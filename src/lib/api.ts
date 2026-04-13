@@ -36,6 +36,60 @@ export async function getInsumos(): Promise<InsumoConDisponibilidad[]> {
   return fetchJSON<InsumoConDisponibilidad[]>(`${API_BASE}/insumos`);
 }
 
+export async function getInsumoById(
+  id: string
+): Promise<{
+  id: string;
+  codigoIdentificador: string;
+  descripcion: string;
+  precioUnitario: number;
+  volumenMinimo: number;
+  volumenMaximo: number;
+  unidadMedida: string;
+  activo: boolean;
+  transacciones: Array<{
+    id: string;
+    cantidadConsumida: number;
+    estatusConciliacion: string;
+    cirugia: {
+      id: string;
+      folioQuirofano: string;
+      fechaEvento: string;
+      nombrePaciente: string;
+      estatus: string;
+    } | null;
+    createdAt: string;
+  }>;
+  movimientosOrigen: Array<{
+    id: string;
+    tipoMovimiento: string;
+    montoVolumenModificado: number;
+    justificacion: string;
+    autorizadorNombre: string;
+    timestamp: string;
+    insumoDestino: {
+      id: string;
+      codigoIdentificador: string;
+      descripcion: string;
+    } | null;
+  }>;
+  movimientosDestino: Array<{
+    id: string;
+    tipoMovimiento: string;
+    montoVolumenModificado: number;
+    justificacion: string;
+    autorizadorNombre: string;
+    timestamp: string;
+    insumoAfectado: {
+      id: string;
+      codigoIdentificador: string;
+      descripcion: string;
+    };
+  }>;
+}> {
+  return fetchJSON(`${API_BASE}/insumos/${id}`);
+}
+
 // Cirugías
 export async function getCirugias(): Promise<Cirugia[]> {
   return fetchJSON<Cirugia[]>(`${API_BASE}/cirugias`);
