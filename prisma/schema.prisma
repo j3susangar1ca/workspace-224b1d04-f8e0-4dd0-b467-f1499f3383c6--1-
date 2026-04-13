@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ========================================
+// Catálogo de Insumos Médicos (Claves de Licitación)
+// ========================================
+model Insumo {
+  id                  String   @id @default(cuid())
+  codigoIdentificador String   @unique
+  descripcion         String
+  precioUnitario      Float    // Almacenado como valor monetario exacto
+  volumenMinimo       Int      // Umbral mínimo de alerta
+  volumenMaximo       Int      // Volumen máximo del contrato
+  unidadMedida        String   // Ej: PIEZA, CAJA, FRASCO, KIT
+  activo              Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // Relaciones
+  transacciones       TransaccionConsumo[]
+  movimientosOrigen   MovimientoAdministrativo[] @relation("MovimientoOrigen")
+  movimientosDestino  MovimientoAdministrativo[] @relation("MovimientoDestino")
+
+  @@index([codigoIdentificador])
+  @@index([activo])
+}
+
+// ========================================
+// Evento Quirúrgico (Cirugía)
+// ========================================
+model Cirugia {
+  id                            String   @id @default(cuid())
+  folioQuirofano                String   @unique
+  fechaEvento                   DateTime
+  registroHospitalarioPaciente  String
+  nombrePaciente                String
+  rudMedico                     String
+  nombreMedico                  String
+  especialidad                  String   @default("")
+  estatus                       String   @default("ACTIVA") // ACTIVA, CONCLUIDA, CANCELADA
+  createdAt                     DateTime @default(now())
+  updatedAt                     DateTime @updatedAt
+
+  // Relaciones
+  transacciones                 TransaccionConsumo[]
+
+  @@index([folioQuirofano])
+  @@index([fechaEvento])
+  @@index([estatus])
+}
+
+// ========================================
+// Transacción de Consumo (El Gasto)
+// ========================================
+model TransaccionConsumo {
+  id                  String   @id @default(cuid())
+  insumoId            String
+  cirugiaId           String
+  cantidadConsumida   Float
+  estatusConciliacion String   @default("PENDIENTE") // PENDIENTE, CONCILIADO
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // Relaciones
+  insumo              Insumo   @relation(fields: [insumoId], references: [id], onDelete: Restrict)
+  cirugia             Cirugia  @relation(fields: [cirugiaId], references: [id], onDelete: Restrict)
+
+  @@index([insumoId])
+  @@index([cirugiaId])
+  @@index([estatusConciliacion])
+}
+
+// ========================================
+// Movimientos Administrativos (Auditoría / Reglas de Negocio)
+// ========================================
+model MovimientoAdministrativo {
+  id                     String   @id @default(cuid())
+  tipoMovimiento         String   // AMPLIACION_ART80, REASIGNACION
+  insumoAfectadoId       String
+  insumoDestinoId        String?
+  montoVolumenModificado Float
+  justificacion          String
+  autorizadorId          String   // Identificador del autorizador (usuario que aprueba)
+  autorizadorNombre      String   // Nombre del autorizador
+  timestamp              DateTime @default(now())
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  // Relaciones
+  insumoAfectado         Insumo   @relation("MovimientoOrigen", fields: [insumoAfectadoId], references: [id])
+  insumoDestino          Insumo?  @relation("MovimientoDestino", fields: [insumoDestinoId], references: [id])
+
+  @@index([tipoMovimiento])
+  @@index([insumoAfectadoId])
+  @@index([timestamp])
+}
